@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.nammaraste.health.ui.dashboard.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard" />
+
+    <fragment
+        android:id="@+id/roadListFragment"
+        android:name="com.nammaraste.health.ui.roadlist.RoadListFragment"
+        android:label="Road List"
+        tools:layout="@layout/fragment_road_list" />
+
+    <fragment
+        android:id="@+id/mapFragment"
+        android:name="com.nammaraste.health.ui.map.MapFragment"
+        android:label="Map"
+        tools:layout="@layout/fragment_map" />
+
+    <fragment
+        android:id="@+id/reportDamageFragment"
+        android:name="com.nammaraste.health.ui.report.ReportDamageFragment"
+        android:label="Report Damage"
+        tools:layout="@layout/fragment_report_damage" />
+
+    <fragment
+        android:id="@+id/roadDetailFragment"
+        android:name="com.nammaraste.health.ui.roaddetail.RoadDetailFragment"
+        android:label="Road Detail"
+        tools:layout="@layout/fragment_road_detail" />
+
+    <fragment
+        android:id="@+id/reportsListFragment"
+        android:name="com.nammaraste.health.ui.report.ReportsListFragment"
+        android:label="My Reports"
+        tools:layout="@layout/fragment_reports_list" />
+
+    <fragment
+        android:id="@+id/emergencyContactsFragment"
+        android:name="com.nammaraste.health.ui.common.EmergencyContactsFragment"
+        android:label="Emergency Contacts"
+        tools:layout="@layout/fragment_emergency_contacts" />
+
+</navigation>

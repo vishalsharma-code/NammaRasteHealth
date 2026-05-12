@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_reports"
+            android:icon="@android:drawable/ic_menu_recent_history"
+            android:title="My Reports" />
+        <item
+            android:id="@+id/nav_offline_maps"
+            android:icon="@android:drawable/ic_menu_save"
+            android:title="Offline Maps" />
+        <item
+            android:id="@+id/nav_emergency"
+            android:icon="@android:drawable/ic_menu_call"
+            android:title="Emergency Contacts" />
+    </group>
+
+    <item android:title="Settings">
+        <menu>
+            <item
+                android:id="@+id/nav_theme_toggle"
+                android:icon="@android:drawable/ic_menu_day"
+                android:title="Switch Theme" />
+            <item
+                android:id="@+id/nav_data_saver"
+                android:icon="@android:drawable/ic_menu_upload"
+                android:title="Data Saver Mode" />
+            <item
+                android:id="@+id/nav_settings"
+                android:icon="@android:drawable/ic_menu_preferences"
+                android:title="General Settings" />
+        </menu>
+    </item>
+
+    <item android:title="Account">
+        <menu>
+            <item
+                android:id="@+id/nav_help"
+                android:icon="@android:drawable/ic_menu_help"
+                android:title="Help &amp; Support" />
+            <item
+                android:id="@+id/nav_logout"
+                android:icon="@android:drawable/ic_lock_power_off"
+                android:title="Logout" />
+        </menu>
+    </item>
+</menu>

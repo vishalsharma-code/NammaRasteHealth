@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Namma Raste Health</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="roads">Roads</string>
+    <string name="map">Map</string>
+    <string name="report">Report</string>
+    <string name="road_detail">Road Detail</string>
+    <string name="capture">Capture</string>
+    
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+</resources>

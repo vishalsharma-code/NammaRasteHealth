@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Modern Color Palette (Nature & Trust) -->
+    <color name="primary_forest">#2D5A27</color>
+    <color name="primary_forest_dark">#1B3617</color>
+    <color name="accent_safety_orange">#FF8C00</color>
+    <color name="bg_off_white">#F8F9FA</color>
+    
+    <color name="glass_white">#CCFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="grey_400">#BDBDBD</color>
+    <color name="red_error">#D32F2F</color>
+    <color name="green_success">#388E3C</color>
+</resources>

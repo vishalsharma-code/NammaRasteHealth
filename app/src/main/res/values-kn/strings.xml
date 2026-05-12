@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">ನಮ್ಮ ರಸ್ತೆ ಆರೋಗ್ಯ</string>
+    <string name="dashboard">ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</string>
+    <string name="roads">ರಸ್ತೆಗಳು</string>
+    <string name="map">ನಕ್ಷೆ</string>
+    <string name="report">ವರದಿ</string>
+    <string name="road_detail">ರಸ್ತೆ ವಿವರ</string>
+    <string name="capture">ಸೆರೆಹಿಡಿಯಿರಿ</string>
+</resources>
