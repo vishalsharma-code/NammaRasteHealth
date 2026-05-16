@@ -9,4 +9,10 @@
     
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
+
+    <!-- Road Details Placeholders -->
+    <string name="health_percentage_format">%1$d%%</string>
+    <string name="contractor_format">Contractor: %1$s</string>
+    <string name="warranty_days_format">Warranty: %1$d days left</string>
+    <string name="warranty_expired">Warranty: Expired</string>
 </resources>

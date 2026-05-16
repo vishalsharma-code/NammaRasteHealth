@@ -12,14 +12,12 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.BitmapDescriptorFactory
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.MapStyleOptions
-import com.google.android.gms.maps.model.MarkerOptions
+import com.google.android.gms.maps.model.*
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.nammaraste.health.R
 import com.nammaraste.health.data.local.entity.Road
 import com.nammaraste.health.databinding.FragmentMapBinding
+import java.util.concurrent.TimeUnit
 
 class MapFragment : Fragment(), OnMapReadyCallback {
 
@@ -51,12 +49,16 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         binding.fabReport.setOnClickListener {
             findNavController().navigate(R.id.reportDamageFragment)
         }
+        
+        binding.bottomSheet.btnSheetReport.setOnClickListener {
+            findNavController().navigate(R.id.reportDamageFragment)
+        }
     }
 
     override fun onMapReady(map: GoogleMap) {
         googleMap = map
         
-        // 5. Custom Map Styling (Silver Theme)
+        // Custom Map Styling (Silver Theme)
         try {
             val success = googleMap?.setMapStyle(
                 MapStyleOptions.loadRawResourceStyle(requireContext(), R.raw.map_style_silver)
@@ -65,55 +67,103 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                 Log.e("MapFragment", "Style parsing failed.")
             }
         } catch (e: Exception) {
-            Log.e("MapFragment", "Can't find style. Error: ", e)
+            Log.e("MapFragment", "Can't find style. Error: ${e.message}")
         }
 
+        // Default location (Bengaluru)
         val bengaluru = LatLng(12.9716, 77.5946)
-        googleMap?.moveCamera(CameraUpdateFactory.newLatLngZoom(bengaluru, 11f))
+        googleMap?.moveCamera(CameraUpdateFactory.newLatLngZoom(bengaluru, 12f))
 
         viewModel.allRoads.observe(viewLifecycleOwner) { roads ->
-            updateMapMarkers(roads)
+            drawRoadPolylines(roads)
+            
+            // Check if a specific road was passed as an argument
+            val selectedRoad = arguments?.getSerializable("selectedRoad") as? Road
+            selectedRoad?.let { road ->
+                // Small delay to ensure map is ready and polylines are drawn
+                focusOnRoad(road)
+                // Clear argument after use to prevent re-focusing on rotation
+                arguments?.remove("selectedRoad")
+            }
         }
 
-        googleMap?.setOnMarkerClickListener { marker ->
-            val road = marker.tag as? Road
+        googleMap?.setOnPolylineClickListener { polyline ->
+            val road = polyline.tag as? Road
             road?.let { showRoadDetails(it) }
-            false
+        }
+    }
+
+    private fun focusOnRoad(road: Road) {
+        if (road.centerLat != 0.0 && road.centerLng != 0.0) {
+            val destination = LatLng(road.centerLat, road.centerLng)
+            googleMap?.animateCamera(CameraUpdateFactory.newLatLngZoom(destination, 15f))
+            showRoadDetails(road)
+        }
+    }
+
+    private fun drawRoadPolylines(roads: List<Road>) {
+        googleMap?.clear()
+        roads.forEach { road ->
+            val points = parsePolylinePoints(road.polylinePoints)
+            if (points.isNotEmpty()) {
+                val color = when {
+                    road.healthScore > 80 -> 0xFF388E3C.toInt() // Green
+                    road.healthScore >= 50 -> 0xFFFFEB3B.toInt() // Yellow
+                    else -> 0xFFD32F2F.toInt() // Red
+                }
+
+                val polyline = googleMap?.addPolyline(
+                    PolylineOptions()
+                        .addAll(points)
+                        .color(color)
+                        .width(15f)
+                        .clickable(true)
+                        .startCap(RoundCap())
+                        .endCap(RoundCap())
+                        .jointType(JointType.ROUND)
+                )
+                polyline?.tag = road
+            }
+        }
+    }
+
+    private fun parsePolylinePoints(pointsStr: String): List<LatLng> {
+        return try {
+            pointsStr.split(";").map {
+                val latLng = it.split(",")
+                LatLng(latLng[0].toDouble(), latLng[1].toDouble())
+            }
+        } catch (e: Exception) {
+            emptyList()
         }
     }
 
     private fun showRoadDetails(road: Road) {
         binding.bottomSheet.textSheetRoadName.text = road.name
-        binding.bottomSheet.textHealthPercentage.text = "${road.healthScore}%"
+        binding.bottomSheet.textHealthPercentage.text = getString(R.string.health_percentage_format, road.healthScore)
         binding.bottomSheet.progressHealth.progress = road.healthScore
         
+        // Road Digital Life Book Info
+        binding.bottomSheet.textContractor.text = getString(R.string.contractor_format, road.contractorName)
+        
+        val daysRemaining = TimeUnit.MILLISECONDS.toDays(road.warrantyDate - System.currentTimeMillis())
+        binding.bottomSheet.textWarranty.text = if (daysRemaining > 0) {
+            getString(R.string.warranty_days_format, daysRemaining)
+        } else {
+            getString(R.string.warranty_expired)
+        }
+
         // Color based on health
-        val color = if (road.healthScore < 50) R.color.red_error else R.color.primary_forest
-        binding.bottomSheet.progressHealth.setIndicatorColor(resources.getColor(color, null))
-        binding.bottomSheet.textSheetHealthLabel.setTextColor(resources.getColor(color, null))
+        val colorRes = when {
+            road.healthScore > 80 -> R.color.green_vibrant
+            road.healthScore >= 50 -> R.color.accent_soft_yellow
+            else -> R.color.red_vibrant
+        }
+        
+        val color = resources.getColor(colorRes, null)
+        binding.bottomSheet.progressHealth.setIndicatorColor(color)
         
         bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
-    }
-
-    private fun updateMapMarkers(roads: List<Road>) {
-        googleMap?.clear()
-        roads.forEach { road ->
-            val latLng = LatLng(12.9716 + (road.id * 0.01), 77.5946 + (road.id * 0.01))
-            
-            val markerColor = if (road.healthScore < 50) {
-                BitmapDescriptorFactory.HUE_RED
-            } else {
-                BitmapDescriptorFactory.HUE_GREEN
-            }
-
-            val marker = googleMap?.addMarker(
-                MarkerOptions()
-                    .position(latLng)
-                    .title(road.name)
-                    .icon(BitmapDescriptorFactory.defaultMarker(markerColor))
-            )
-            marker?.tag = road
-        }
     }
 
     override fun onDestroyView() {

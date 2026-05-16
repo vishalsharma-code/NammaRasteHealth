@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_off_white">
+    android:background="@drawable/bg_main_gradient">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -19,13 +19,16 @@
             android:layout_marginTop="32dp"
             app:title="Emergency Contacts"
             app:titleCentered="true"
-            app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge" />
+            app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge"
+            app:titleTextColor="@color/primary_forest_dark" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="100dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
@@ -39,21 +42,27 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp">
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/primary_light"
+                app:cardBackgroundColor="@color/glass_white">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_score_pill"
+                        android:backgroundTint="@color/primary_light"
+                        android:padding="12dp"
                         android:src="@android:drawable/ic_dialog_alert"
-                        app:tint="@color/red_error" />
+                        app:tint="@color/red_vibrant" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -66,6 +75,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Highway Emergency"
+                            android:textColor="@color/black"
                             android:textSize="18sp"
                             android:textStyle="bold" />
 
@@ -74,15 +84,18 @@
                             android:layout_height="wrap_content"
                             android:text="1033"
                             android:textColor="@color/primary_forest"
-                            android:textSize="16sp" />
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_call_highway"
                         style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:icon="@android:drawable/ic_menu_call" />
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        app:cornerRadius="16dp"
+                        app:icon="@android:drawable/ic_menu_call"
+                        app:iconSize="24dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -91,19 +104,25 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp">
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/primary_light"
+                app:cardBackgroundColor="@color/glass_white">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_score_pill"
+                        android:backgroundTint="@color/primary_light"
+                        android:padding="12dp"
                         android:src="@android:drawable/ic_menu_compass"
                         app:tint="@color/primary_forest" />
 
@@ -118,6 +137,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Police"
+                            android:textColor="@color/black"
                             android:textSize="18sp"
                             android:textStyle="bold" />
 
@@ -126,15 +146,18 @@
                             android:layout_height="wrap_content"
                             android:text="100"
                             android:textColor="@color/primary_forest"
-                            android:textSize="16sp" />
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_call_police"
                         style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:icon="@android:drawable/ic_menu_call" />
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        app:cornerRadius="16dp"
+                        app:icon="@android:drawable/ic_menu_call"
+                        app:iconSize="24dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -143,21 +166,27 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp">
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/primary_light"
+                app:cardBackgroundColor="@color/glass_white">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_score_pill"
+                        android:backgroundTint="@color/primary_light"
+                        android:padding="12dp"
                         android:src="@android:drawable/ic_menu_send"
-                        app:tint="@color/accent_safety_orange" />
+                        app:tint="@color/accent_vibrant_orange" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -170,6 +199,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Fire Station"
+                            android:textColor="@color/black"
                             android:textSize="18sp"
                             android:textStyle="bold" />
 
@@ -178,15 +208,18 @@
                             android:layout_height="wrap_content"
                             android:text="101"
                             android:textColor="@color/primary_forest"
-                            android:textSize="16sp" />
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_call_fire"
                         style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:icon="@android:drawable/ic_menu_call" />
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        app:cornerRadius="16dp"
+                        app:icon="@android:drawable/ic_menu_call"
+                        app:iconSize="24dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -195,21 +228,27 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp">
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/primary_light"
+                app:cardBackgroundColor="@color/glass_white">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_score_pill"
+                        android:backgroundTint="@color/primary_light"
+                        android:padding="12dp"
                         android:src="@android:drawable/ic_menu_add"
-                        app:tint="@color/red_error" />
+                        app:tint="@color/red_vibrant" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -222,6 +261,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Ambulance"
+                            android:textColor="@color/black"
                             android:textSize="18sp"
                             android:textStyle="bold" />
 
@@ -230,15 +270,18 @@
                             android:layout_height="wrap_content"
                             android:text="108"
                             android:textColor="@color/primary_forest"
-                            android:textSize="16sp" />
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_call_ambulance"
                         style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:icon="@android:drawable/ic_menu_call" />
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        app:cornerRadius="16dp"
+                        app:icon="@android:drawable/ic_menu_call"
+                        app:iconSize="24dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -247,19 +290,25 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp">
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/primary_light"
+                app:cardBackgroundColor="@color/glass_white">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_score_pill"
+                        android:backgroundTint="@color/primary_light"
+                        android:padding="12dp"
                         android:src="@android:drawable/ic_menu_myplaces"
                         app:tint="@color/primary_forest" />
 
@@ -274,6 +323,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Women Helpline"
+                            android:textColor="@color/black"
                             android:textSize="18sp"
                             android:textStyle="bold" />
 
@@ -282,15 +332,18 @@
                             android:layout_height="wrap_content"
                             android:text="1091"
                             android:textColor="@color/primary_forest"
-                            android:textSize="16sp" />
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_call_women"
                         style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:icon="@android:drawable/ic_menu_call" />
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        app:cornerRadius="16dp"
+                        app:icon="@android:drawable/ic_menu_call"
+                        app:iconSize="24dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

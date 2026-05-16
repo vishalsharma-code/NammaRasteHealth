@@ -29,7 +29,13 @@ class DashboardFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val adapter = RoadAdapter(emptyList())
+        val adapter = RoadAdapter(emptyList()) { road ->
+            val bundle = Bundle().apply {
+                putSerializable("selectedRoad", road)
+            }
+            findNavController().navigate(R.id.mapFragment, bundle)
+        }
+        
         binding.recyclerViewDashboard.apply {
             this.adapter = adapter
             layoutManager = LinearLayoutManager(requireContext())

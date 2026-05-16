@@ -2,6 +2,7 @@ package com.nammaraste.health
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -18,7 +19,6 @@ class LoginActivity : AppCompatActivity() {
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Using standard initialization to resolve KTX reference errors
         auth = FirebaseAuth.getInstance()
 
         // Check if user is already logged in
@@ -47,7 +47,9 @@ class LoginActivity : AppCompatActivity() {
                     if (task.isSuccessful) {
                         startMainActivity()
                     } else {
-                        Toast.makeText(this, "Login Failed: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
+                        val errorMessage = task.exception?.localizedMessage ?: "Unknown Error"
+                        Toast.makeText(this, "Login Failed: $errorMessage", Toast.LENGTH_LONG).show()
+                        Log.e("AUTH_ERROR", "Login Error: ", task.exception)
                     }
                 }
         }
@@ -66,7 +68,9 @@ class LoginActivity : AppCompatActivity() {
                         Toast.makeText(this, "Registration Successful!", Toast.LENGTH_SHORT).show()
                         startMainActivity()
                     } else {
-                        Toast.makeText(this, "Registration Failed: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
+                        val errorMessage = task.exception?.localizedMessage ?: "Unknown Error"
+                        Toast.makeText(this, "Registration Failed: $errorMessage", Toast.LENGTH_LONG).show()
+                        Log.e("AUTH_ERROR", "Registration Error: ", task.exception)
                     }
                 }
         }
@@ -74,15 +78,13 @@ class LoginActivity : AppCompatActivity() {
 
     private fun validateInput(email: String, pass: String): Boolean {
         if (email.isEmpty()) {
-            binding.emailLayout.error = "Email is required"
+            Toast.makeText(this, "Email is required", Toast.LENGTH_SHORT).show()
             return false
         }
-        if (pass.isEmpty()) {
-            binding.passwordLayout.error = "Password is required"
+        if (pass.isEmpty() || pass.length < 6) {
+            Toast.makeText(this, "Password must be at least 6 characters", Toast.LENGTH_SHORT).show()
             return false
         }
-        binding.emailLayout.error = null
-        binding.passwordLayout.error = null
         return true
     }
 

@@ -6,7 +6,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.nammaraste.health.data.local.entity.Road
 import com.nammaraste.health.databinding.ItemRoadCardBinding
 
-class RoadAdapter(private var roads: List<Road>) : RecyclerView.Adapter<RoadAdapter.RoadViewHolder>() {
+class RoadAdapter(
+    private var roads: List<Road>,
+    private val onRoadClick: (Road) -> Unit
+) : RecyclerView.Adapter<RoadAdapter.RoadViewHolder>() {
 
     class RoadViewHolder(val binding: ItemRoadCardBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -19,6 +22,10 @@ class RoadAdapter(private var roads: List<Road>) : RecyclerView.Adapter<RoadAdap
         val road = roads[position]
         holder.binding.textRoadName.text = road.name
         holder.binding.textHealthScore.text = "Score: ${road.healthScore}"
+        
+        holder.itemView.setOnClickListener {
+            onRoadClick(road)
+        }
     }
 
     override fun getItemCount(): Int = roads.size

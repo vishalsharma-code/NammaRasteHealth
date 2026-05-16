@@ -21,7 +21,13 @@
         android:id="@+id/mapFragment"
         android:name="com.nammaraste.health.ui.map.MapFragment"
         android:label="Map"
-        tools:layout="@layout/fragment_map" />
+        tools:layout="@layout/fragment_map">
+        <argument
+            android:name="selectedRoad"
+            app:argType="com.nammaraste.health.data.local.entity.Road"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
 
     <fragment
         android:id="@+id/reportDamageFragment"
@@ -46,5 +52,29 @@
         android:name="com.nammaraste.health.ui.common.EmergencyContactsFragment"
         android:label="Emergency Contacts"
         tools:layout="@layout/fragment_emergency_contacts" />
+
+    <fragment
+        android:id="@+id/offlineMapsFragment"
+        android:name="com.nammaraste.health.ui.common.OfflineMapsFragment"
+        android:label="Offline Maps"
+        tools:layout="@layout/fragment_offline_maps" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.nammaraste.health.ui.common.SettingsFragment"
+        android:label="General Settings"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/helpSupportFragment"
+        android:name="com.nammaraste.health.ui.common.HelpSupportFragment"
+        android:label="Help &amp; Support"
+        tools:layout="@layout/fragment_help_support" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.nammaraste.health.ui.common.ProfileFragment"
+        android:label="My Profile"
+        tools:layout="@layout/fragment_profile" />
 
 </navigation>

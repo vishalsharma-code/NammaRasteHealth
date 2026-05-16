@@ -38,6 +38,13 @@ android {
     buildFeatures {
         viewBinding = true
     }
+
+    packaging {
+        jniLibs {
+            // This allows the Camera native libraries to align correctly
+            useLegacyPackaging = false
+        }
+    }
 }
 
 dependencies {
@@ -79,7 +86,6 @@ dependencies {
     kapt(libs.glide.compiler)
 
     // Firebase
-    // Add to dependencies in app/build.gradle.kts
     implementation(platform("com.google.firebase:firebase-bom:32.7.0"))
     implementation("com.google.firebase:firebase-auth-ktx")
 

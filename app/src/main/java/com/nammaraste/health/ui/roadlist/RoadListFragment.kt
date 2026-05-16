@@ -6,7 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.nammaraste.health.R
 import com.nammaraste.health.databinding.FragmentRoadListBinding
 import com.nammaraste.health.ui.dashboard.RoadAdapter
 
@@ -28,7 +30,13 @@ class RoadListFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val adapter = RoadAdapter(emptyList())
+        val adapter = RoadAdapter(emptyList()) { road ->
+            val bundle = Bundle().apply {
+                putSerializable("selectedRoad", road)
+            }
+            findNavController().navigate(R.id.mapFragment, bundle)
+        }
+        
         binding.recyclerViewRoads.apply {
             this.adapter = adapter
             layoutManager = LinearLayoutManager(requireContext())

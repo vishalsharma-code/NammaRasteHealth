@@ -8,7 +8,7 @@
         <item name="colorOnPrimaryContainer">@color/white</item>
         
         <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/accent_safety_orange</item>
+        <item name="colorSecondary">@color/accent_vibrant_orange</item>
         <item name="colorOnSecondary">@color/white</item>
         
         <!-- Status bar color. -->
